@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centrica Dental House — Odontología en Tandil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #243E63;
+      --navy-deep: #182B46;
+      --blue-facade: #4B72B0;
+      --peach: #F5B7B1;
+      --peach-soft: #FDECEA;
+      --peach-dark: #D98E86;
+      --cream: #FAF9F7;
+      --white: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #52627A;
+      --border: #E6E8EE;
+      --nav-height: 82px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 12px);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+      background: transparent;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(250, 249, 247, 0.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 6px 24px rgba(36, 62, 99, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(36, 62, 99, 0.2);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-facade);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--peach-dark);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 0.65rem 1.25rem !important;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      box-shadow: 0 8px 20px rgba(36, 62, 99, 0.18);
+      transition: transform 0.2s ease, background-color 0.2s ease !important;
+    }
+
+    .btn-nav::after {
+      display: none !important;
+    }
+
+    .btn-nav:hover {
+      background: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 3rem;
+      padding: calc(var(--nav-height) + 2.5rem) clamp(1.25rem, 4vw, 3.5rem) 4rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--peach-soft);
+      color: var(--navy);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 1.4rem;
+      border: 1px solid rgba(245, 183, 177, 0.7);
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--peach-dark);
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.06;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+
+    .hero h1 em {
+      color: var(--blue-facade);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.3vw, 1.14rem);
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.95rem 1.7rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(36, 62, 99, 0.2);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.95rem 1.7rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-facade);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(36, 62, 99, 0.16);
+      border: 6px solid var(--white);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-pill {
+      position: absolute;
+      bottom: 24px;
+      left: -24px;
+      background: var(--white);
+      padding: 0.9rem 1.2rem;
+      border-radius: 18px;
+      box-shadow: 0 14px 34px rgba(36, 62, 99, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    .pill-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .floating-pill strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .floating-pill span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 5.5rem clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      max-width: 650px;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue-facade);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      color: var(--navy);
+      line-height: 1.12;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Treatments */
+    .white-bg {
+      background: var(--white);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(36, 62, 99, 0.08);
+      border-color: var(--peach);
+    }
+
+    .service-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--peach-soft);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Experience */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .experience-features {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .feature-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--peach);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .feature-row strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-row span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .brand-panel {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      box-shadow: 0 24px 50px rgba(36, 62, 99, 0.22);
+    }
+
+    .brand-panel h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .brand-panel p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.96rem;
+    }
+
+    .brand-meta-list {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--peach);
+      margin-top: 0.5rem;
+    }
+
+    /* Turnos Form */
+    .booking-box {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 28px;
+      padding: clamp(1.8rem, 4vw, 3.2rem);
+    }
+
+    .booking-info h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2rem, 3.4vw, 2.7rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+    }
+
+    .booking-info p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-details {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+      color: var(--peach);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.95rem;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    select option {
+      color: var(--ink);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-peach {
+      background: var(--peach);
+      color: var(--navy-deep);
+      border: none;
+      border-radius: 999px;
+      padding: 1rem 1.7rem;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-peach:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.72);
+      text-align: center;
+      padding: 2.2rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* WhatsApp float */
+    .wa-float {
+      position: fixed;
+      right: 1.35rem;
+      bottom: 1.35rem;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 1.55rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .experience-grid,
+      .booking-box {
+        grid-template-columns: 1fr;
+      }
+      .floating-pill {
+        left: 16px;
+        bottom: 16px;
+      }
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.1rem;
+        box-shadow: 0 14px 30px rgba(36, 62, 99, 0.12);
+        transform: translateY(-130%);
+        transition: transform 0.28s ease;
+      }
+      .nav-links.open {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand" data-scroll>
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
+          <path d="M76 34C70 22 58 16 45 18C27 21 16 35 18 52C20 69 34 82 51 82C62 82 72 76 77 66H56C52 70 46 70 41 66C36 62 33 56 34 49C35 39 43 32 52 33C56 33 59 35 61 38L76 34Z" fill="#F5B7B1"/>
+          <path d="M44 58V48C44 44.5 46.8 42 50 42C53.2 42 56 44.5 56 48V58H44Z" fill="#F5B7B1"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Centrica</span>
+        <span class="brand-sub">Dental House</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tratamientos" data-scroll>Tratamientos</a></li>
+        <li><a href="#espacio" data-scroll>Nuestro espacio</a></li>
+        <li><a href="#turnos" data-scroll>Turnos</a></li>
+        <li><a href="#turnos" class="btn-nav" data-scroll>Pedir turno →</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Odontología moderna en Tandil
+        </div>
+        <h1>Cuidamos tu sonrisa en un espacio <em>pensado para que te sientas cómodo.</em></h1>
+        <p>En Centrica Dental House combinamos odontología clínica y estética con un trato cercano, tecnología actual y una atención tranquila desde tu primera consulta.</p>
+        <div class="hero-actions">
+          <a href="#turnos" class="btn-primary" data-scroll>Solicitar turno →</a>
+          <a href="#tratamientos" class="btn-secondary" data-scroll>Ver tratamientos</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85" alt="Consultorio odontológico moderno y luminoso" />
+        </div>
+        <div class="floating-pill">
+          <div class="pill-dot">
+            <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+              <path d="M76 34C70 22 58 16 45 18C27 21 16 35 18 52C20 69 34 82 51 82C62 82 72 76 77 66H56C52 70 46 70 41 66C36 62 33 56 34 49C35 39 43 32 52 33C56 33 59 35 61 38L76 34Z" fill="#F5B7B1"/>
+              <path d="M44 58V48C44 44.5 46.8 42 50 42C53.2 42 56 44.5 56 48V58H44Z" fill="#F5B7B1"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Tandil Centro</strong>
+            <span>Atención con cita previa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tratamientos" class="white-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Especialidades</div>
+          <h2>Tratamientos integrales para cada etapa de tu salud bucal</h2>
+          <p>Trabajamos con diagnóstico claro, planes a medida y tiempos pensados para tu comodidad.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-num">01</div>
+            <h3>Odontología General</h3>
+            <p>Controles preventivos, limpiezas profundas, restauraciones estéticas y seguimiento personalizado.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">02</div>
+            <h3>Estética Dental</h3>
+            <p>Blanqueamiento, carillas y diseño de sonrisa natural respetando la armonía de tu rostro.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">03</div>
+            <h3>Ortodoncia</h3>
+            <p>Tratamientos con brackets estéticos y alineadores para corregir mordida y alineación.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">04</div>
+            <h3>Implantes y Prótesis</h3>
+            <p>Rehabilitación oral funcional y estética para recuperar piezas dentales con seguridad.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">05</div>
+            <h3>Endodoncia</h3>
+            <p>Tratamientos de conducto cuidados y precisos orientados a conservar tu pieza dental.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-num">06</div>
+            <h3>Odontopediatría</h3>
+            <p>Atención amable y paciente para los más chicos, generando hábitos saludables desde temprano.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="espacio">
+      <div class="container experience-grid">
+        <div>
+          <div class="eyebrow">Por qué Centrica</div>
+          <h2 style="font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 3.5vw, 2.85rem); color: var(--navy); font-weight: 400; line-height: 1.12;">Un consultorio que no se siente frío ni apresurado</h2>
+          <div class="experience-features">
+            <div class="feature-row">
+              <div class="feature-badge">1</div>
+              <div>
+                <strong>Ambiente cálido y relajado</strong>
+                <span>Diseñado para que ir al odontólogo sea una experiencia tranquila y sin estrés.</span>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-badge">2</div>
+              <div>
+                <strong>Explicaciones claras</strong>
+                <span>Te contamos cada paso del tratamiento y las opciones disponibles antes de empezar.</span>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-badge">3</div>
+              <div>
+                <strong>Turnos organizados</strong>
+                <span>Coordinación ágil por WhatsApp para que no pierdas tiempo en sala de espera.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-panel">
+          <svg width="68" height="68" viewBox="0 0 100 100" fill="none" aria-label="Isotipo Centrica Dental House">
+            <path d="M76 34C70 22 58 16 45 18C27 21 16 35 18 52C20 69 34 82 51 82C62 82 72 76 77 66H56C52 70 46 70 41 66C36 62 33 56 34 49C35 39 43 32 52 33C56 33 59 35 61 38L76 34Z" fill="#F5B7B1"/>
+            <path d="M44 58V48C44 44.5 46.8 42 50 42C53.2 42 56 44.5 56 48V58H44Z" fill="#F5B7B1"/>
+          </svg>
+          <h3>Centrica Dental House</h3>
+          <p>Tu casa de salud bucal en el centro de Tandil. Combinamos criterio profesional, estética cuidada y atención humana.</p>
+          <ul class="brand-meta-list">
+            <li>📍 Tandil, Provincia de Buenos Aires</li>
+            <li>🕒 Lunes a viernes con turno previo</li>
+            <li>💬 Consultas y turnos por WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="turnos" class="white-bg">
+      <div class="container">
+        <div class="booking-box">
+          <div class="booking-info">
+            <div class="eyebrow" style="color: var(--peach);">Turnos online</div>
+            <h2>Pedí tu consulta en segundos</h2>
+            <p>Elegí el motivo de tu visita y te dejamos el mensaje listo para enviar por WhatsApp y coordinar día y horario.</p>
+            <ul class="booking-details">
+              <li>Ubicación: Tandil, Buenos Aires</li>
+              <li>Atención: Particular y obras sociales a consultar</li>
+              <li>Respuesta ágil por WhatsApp</li>
+            </ul>
+          </div>
+
+          <form class="form-grid" id="bookingForm">
+            <input type="text" id="nombre" placeholder="Tu nombre y apellido" required />
+            <input type="tel" id="telefono" placeholder="Tu teléfono / WhatsApp" required />
+            <select id="tratamiento">
+              <option value="Consulta general / Control">Consulta general / Control</option>
+              <option value="Estética dental / Blanqueamiento">Estética dental / Blanqueamiento</option>
+              <option value="Ortodoncia">Ortodoncia</option>
+              <option value="Implantes / Prótesis">Implantes / Prótesis</option>
+              <option value="Endodoncia">Endodoncia</option>
+              <option value="Odontopediatría">Odontopediatría</option>
+            </select>
+            <select id="franja">
+              <option value="Por la mañana">Por la mañana</option>
+              <option value="Por la tarde">Por la tarde</option>
+              <option value="Indistinto">Indistinto</option>
+            </select>
+            <textarea id="mensaje" rows="3" class="full" placeholder="Contanos brevemente tu consulta o si tenés alguna obra social..."></textarea>
+            <button type="submit" class="btn-peach full">Solicitar turno por WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Centrica Dental House · Tandil, Buenos Aires · Atención con turno previo.
+  </footer>
+
+  <a href="https://wa.me/5492490000000" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">💬</a>
+
+  <script>
+    const WHATSAPP_NUMBER = '5492490000000'; // Reemplazar por el WhatsApp real (prefijo 249 de Tandil)
+
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 36);
+      updateActiveNav();
+    });
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function smoothScrollTo(targetEl) {
+      const navHeight = navbar.offsetHeight || 82;
+      const startY = window.scrollY;
+      const targetY = targetEl.getBoundingClientRect().top + startY - navHeight - 8;
+      const distance = targetY - startY;
+      const duration = Math.min(900, Math.max(600, Math.abs(distance) * 0.35));
+      let startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll('[data-scroll]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const targetEl = document.querySelector(href);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        navLinks.classList.remove('open');
+        smoothScrollTo(targetEl);
+      });
+    });
+
+    function updateActiveNav() {
+      const sections = ['tratamientos', 'espacio', 'turnos'];
+      const navHeight = navbar.offsetHeight || 82;
+      let current = '';
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const top = el.getBoundingClientRect().top - navHeight - 90;
+        if (top <= 0) current = id;
+      });
+
+      document.querySelectorAll('.nav-links a[data-scroll]').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}` && !a.classList.contains('btn-nav'));
+      });
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const tratamiento = document.getElementById('tratamiento').value;
+      const franja = document.getElementById('franja').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const text = encodeURIComponent(
+        `Hola Centrica Dental House, quiero solicitar un turno:\n` +
+        `• Nombre: ${nombre}\n` +
+        `• Teléfono: ${telefono}\n` +
+        `• Motivo: ${tratamiento}\n` +
+        `• Franja horaria: ${franja}\n` +
+        `• Consulta: ${mensaje || 'Sin comentarios adicionales'}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
