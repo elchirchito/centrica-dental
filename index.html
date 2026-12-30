@@ -21,6 +21,7 @@
       --muted: #52627A;
       --border: #E6E8EE;
       --nav-height: 82px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -41,6 +42,79 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
+
+    /* Barra superior de progreso al hacer scroll */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 1200;
+      background: linear-gradient(90deg, var(--blue-facade), var(--peach));
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Animaciones de entrada al bajar */
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.85s var(--ease-smooth),
+                  transform 0.85s var(--ease-smooth);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal[data-anim="fade-up"] {
+      transform: translateY(48px);
+    }
+
+    .reveal[data-anim="fade-left"] {
+      transform: translateX(48px);
+    }
+
+    .reveal[data-anim="fade-right"] {
+      transform: translateX(-48px);
+    }
+
+    .reveal[data-anim="zoom-in"] {
+      transform: scale(0.9) translateY(28px);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pillFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      animation: heroEnter 0.8s var(--ease-smooth) forwards;
+    }
+
+    .hero-stagger:nth-child(1) { animation-delay: 80ms; }
+    .hero-stagger:nth-child(2) { animation-delay: 180ms; }
+    .hero-stagger:nth-child(3) { animation-delay: 280ms; }
+    .hero-stagger:nth-child(4) { animation-delay: 380ms; }
 
     /* Navbar */
     .navbar {
@@ -79,6 +153,11 @@
       display: grid;
       place-items: center;
       box-shadow: 0 6px 16px rgba(36, 62, 99, 0.2);
+      transition: transform 0.3s var(--ease-smooth);
+    }
+
+    .brand:hover .brand-icon {
+      transform: scale(1.06) rotate(-2deg);
     }
 
     .brand-text {
@@ -142,7 +221,7 @@
       border-radius: 999px;
       font-weight: 700 !important;
       box-shadow: 0 8px 20px rgba(36, 62, 99, 0.18);
-      transition: transform 0.2s ease, background-color 0.2s ease !important;
+      transition: transform 0.25s var(--ease-smooth), background-color 0.2s ease !important;
     }
 
     .btn-nav::after {
@@ -151,7 +230,7 @@
 
     .btn-nav:hover {
       background: var(--navy-deep);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .menu-toggle {
@@ -240,12 +319,13 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 12px 26px rgba(36, 62, 99, 0.2);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.25s var(--ease-smooth), background-color 0.2s ease, box-shadow 0.25s ease;
     }
 
     .btn-primary:hover {
       background: var(--navy-deep);
       transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(36, 62, 99, 0.26);
     }
 
     .btn-secondary {
@@ -260,7 +340,7 @@
       border-radius: 999px;
       border: 1.5px solid var(--border);
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s var(--ease-smooth), border-color 0.2s ease;
     }
 
     .btn-secondary:hover {
@@ -289,6 +369,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.8s var(--ease-smooth);
+    }
+
+    .hero-card:hover img {
+      transform: scale(1.03);
     }
 
     .floating-pill {
@@ -303,6 +388,7 @@
       align-items: center;
       gap: 0.85rem;
       border: 1px solid var(--border);
+      animation: pillFloat 5.2s ease-in-out infinite;
     }
 
     .pill-dot {
@@ -380,12 +466,12 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 1.75rem;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.25s ease;
     }
 
     .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(36, 62, 99, 0.08);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(36, 62, 99, 0.09);
       border-color: var(--peach);
     }
 
@@ -401,6 +487,12 @@
       font-weight: 800;
       font-size: 0.85rem;
       margin-bottom: 1rem;
+      transition: transform 0.3s var(--ease-smooth), background-color 0.25s ease;
+    }
+
+    .service-card:hover .service-num {
+      transform: scale(1.08);
+      background: var(--peach);
     }
 
     .service-card h3 {
@@ -436,6 +528,12 @@
       padding: 1.25rem;
       border-radius: 16px;
       border: 1px solid var(--border);
+      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+    }
+
+    .feature-row:hover {
+      transform: translateX(6px);
+      box-shadow: 0 12px 26px rgba(36, 62, 99, 0.06);
     }
 
     .feature-badge {
@@ -545,6 +643,14 @@
       color: var(--white);
       font-family: inherit;
       font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--peach);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 3px rgba(245, 183, 177, 0.22);
     }
 
     select option {
@@ -564,12 +670,12 @@
       font-weight: 800;
       font-size: 0.96rem;
       cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.25s var(--ease-smooth), opacity 0.2s ease;
     }
 
     .btn-peach:hover {
       transform: translateY(-2px);
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     /* Footer */
@@ -597,6 +703,12 @@
       text-decoration: none;
       font-size: 1.55rem;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
     }
 
     @media (max-width: 960px) {
@@ -639,6 +751,8 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header class="navbar" id="navbar">
     <a href="#top" class="brand" data-scroll>
       <span class="brand-icon" aria-hidden="true">
@@ -668,19 +782,19 @@
   <main id="top">
     <section class="hero">
       <div>
-        <div class="hero-badge">
+        <div class="hero-badge hero-stagger">
           <span class="dot"></span>
           Odontología moderna en Tandil
         </div>
-        <h1>Cuidamos tu sonrisa en un espacio <em>pensado para que te sientas cómodo.</em></h1>
-        <p>En Centrica Dental House combinamos odontología clínica y estética con un trato cercano, tecnología actual y una atención tranquila desde tu primera consulta.</p>
-        <div class="hero-actions">
+        <h1 class="hero-stagger">Cuidamos tu sonrisa en un espacio <em>pensado para que te sientas cómodo.</em></h1>
+        <p class="hero-stagger">En Centrica Dental House combinamos odontología clínica y estética con un trato cercano, tecnología actual y una atención tranquila desde tu primera consulta.</p>
+        <div class="hero-actions hero-stagger">
           <a href="#turnos" class="btn-primary" data-scroll>Solicitar turno →</a>
           <a href="#tratamientos" class="btn-secondary" data-scroll>Ver tratamientos</a>
         </div>
       </div>
 
-      <div class="hero-visual">
+      <div class="hero-visual reveal" data-anim="zoom-in" style="--delay: 160ms;">
         <div class="hero-card">
           <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85" alt="Consultorio odontológico moderno y luminoso" />
         </div>
@@ -701,39 +815,39 @@
 
     <section id="tratamientos" class="white-bg">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal" data-anim="fade-up">
           <div class="eyebrow">Especialidades</div>
           <h2>Tratamientos integrales para cada etapa de tu salud bucal</h2>
           <p>Trabajamos con diagnóstico claro, planes a medida y tiempos pensados para tu comodidad.</p>
         </div>
 
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card reveal" data-anim="fade-up" style="--delay: 0ms;">
             <div class="service-num">01</div>
             <h3>Odontología General</h3>
             <p>Controles preventivos, limpiezas profundas, restauraciones estéticas y seguimiento personalizado.</p>
           </article>
-          <article class="service-card">
+          <article class="service-card reveal" data-anim="fade-up" style="--delay: 70ms;">
             <div class="service-num">02</div>
             <h3>Estética Dental</h3>
             <p>Blanqueamiento, carillas y diseño de sonrisa natural respetando la armonía de tu rostro.</p>
           </article>
-          <article class="service-card">
+          <article class="service-card reveal" data-anim="fade-up" style="--delay: 140ms;">
             <div class="service-num">03</div>
             <h3>Ortodoncia</h3>
             <p>Tratamientos con brackets estéticos y alineadores para corregir mordida y alineación.</p>
           </article>
-          <article class="service-card">
+          <article class="service-card reveal" data-anim="fade-up" style="--delay: 210ms;">
             <div class="service-num">04</div>
             <h3>Implantes y Prótesis</h3>
             <p>Rehabilitación oral funcional y estética para recuperar piezas dentales con seguridad.</p>
           </article>
-          <article class="service-card">
+          <article class="service-card reveal" data-anim="fade-up" style="--delay: 280ms;">
             <div class="service-num">05</div>
             <h3>Endodoncia</h3>
             <p>Tratamientos de conducto cuidados y precisos orientados a conservar tu pieza dental.</p>
           </article>
-          <article class="service-card">
+          <article class="service-card reveal" data-anim="fade-up" style="--delay: 350ms;">
             <div class="service-num">06</div>
             <h3>Odontopediatría</h3>
             <p>Atención amable y paciente para los más chicos, generando hábitos saludables desde temprano.</p>
@@ -744,25 +858,25 @@
 
     <section id="espacio">
       <div class="container experience-grid">
-        <div>
+        <div class="reveal" data-anim="fade-right">
           <div class="eyebrow">Por qué Centrica</div>
           <h2 style="font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(2rem, 3.5vw, 2.85rem); color: var(--navy); font-weight: 400; line-height: 1.12;">Un consultorio que no se siente frío ni apresurado</h2>
           <div class="experience-features">
-            <div class="feature-row">
+            <div class="feature-row reveal" data-anim="fade-up" style="--delay: 60ms;">
               <div class="feature-badge">1</div>
               <div>
                 <strong>Ambiente cálido y relajado</strong>
                 <span>Diseñado para que ir al odontólogo sea una experiencia tranquila y sin estrés.</span>
               </div>
             </div>
-            <div class="feature-row">
+            <div class="feature-row reveal" data-anim="fade-up" style="--delay: 140ms;">
               <div class="feature-badge">2</div>
               <div>
                 <strong>Explicaciones claras</strong>
                 <span>Te contamos cada paso del tratamiento y las opciones disponibles antes de empezar.</span>
               </div>
             </div>
-            <div class="feature-row">
+            <div class="feature-row reveal" data-anim="fade-up" style="--delay: 220ms;">
               <div class="feature-badge">3</div>
               <div>
                 <strong>Turnos organizados</strong>
@@ -772,7 +886,7 @@
           </div>
         </div>
 
-        <div class="brand-panel">
+        <div class="brand-panel reveal" data-anim="fade-left" style="--delay: 140ms;">
           <svg width="68" height="68" viewBox="0 0 100 100" fill="none" aria-label="Isotipo Centrica Dental House">
             <path d="M76 34C70 22 58 16 45 18C27 21 16 35 18 52C20 69 34 82 51 82C62 82 72 76 77 66H56C52 70 46 70 41 66C36 62 33 56 34 49C35 39 43 32 52 33C56 33 59 35 61 38L76 34Z" fill="#F5B7B1"/>
             <path d="M44 58V48C44 44.5 46.8 42 50 42C53.2 42 56 44.5 56 48V58H44Z" fill="#F5B7B1"/>
@@ -790,7 +904,7 @@
 
     <section id="turnos" class="white-bg">
       <div class="container">
-        <div class="booking-box">
+        <div class="booking-box reveal" data-anim="zoom-in">
           <div class="booking-info">
             <div class="eyebrow" style="color: var(--peach);">Turnos online</div>
             <h2>Pedí tu consulta en segundos</h2>
@@ -838,11 +952,33 @@
     const navbar = document.getElementById('navbar');
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const reveals = document.querySelectorAll('.reveal');
 
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 36);
+    function checkReveals() {
+      const triggerBottom = window.innerHeight * 0.88;
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < triggerBottom && rect.bottom > 0) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+
+      navbar.classList.toggle('scrolled', scrollTop > 36);
       updateActiveNav();
-    });
+      checkReveals();
+    }
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('load', updateScrollUI);
+    updateScrollUI();
 
     menuToggle.addEventListener('click', () => {
       navLinks.classList.toggle('open');
